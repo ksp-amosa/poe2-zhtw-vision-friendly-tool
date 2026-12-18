@@ -9,14 +9,16 @@
 <meta name="description" content="更換 Path of Exile 2 繁體中文介面的字型，放大原本太小的文字。免費、開放原始碼。">
 <style>
 :root {
-  --bg: #0f0f12;
-  --panel: #18181d;
-  --panel2: #1f1f26;
-  --line: #2c2a31;
-  --gold: #d9b45a;
-  --gold2: #ecc76b;
-  --text: #ece6d6;
-  --muted: #a8a196;
+  --bg: #111316;
+  --panel: #181a1f;
+  --panel2: #1f2229;
+  --line: #2b2f38;
+  --green: #8fdcab;
+  --purple: #b195ec;
+  --grad: linear-gradient(135deg, #2f9e6e, #7a4fc0);
+  --grad2: linear-gradient(135deg, #38b47f, #8c5fd6);
+  --text: #eceaf2;
+  --muted: #a3a3b3;
   --warn: #e0866a;
   --nav: 68px;
 }
@@ -29,14 +31,14 @@ body {
   font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
   line-height: 1.75;
 }
-a { color: var(--gold); }
+a { color: var(--green); }
 section, [id] { scroll-margin-top: calc(var(--nav) + 16px); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
 nav {
   position: sticky; top: 0; z-index: 10;
   height: var(--nav);
-  background: rgba(15, 15, 18, 0.88);
+  background: rgba(17, 19, 22, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -45,7 +47,7 @@ nav .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
 .brand img { width: 36px; height: 36px; }
 .links { display: flex; gap: 22px; margin-left: auto; }
 .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-.links a:hover { color: var(--gold); }
+.links a:hover { color: var(--green); }
 .actions { display: flex; gap: 10px; }
 
 .btn {
@@ -53,16 +55,16 @@ nav .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
   font: inherit; font-weight: bold; text-decoration: none; cursor: pointer;
   padding: 10px 22px; border-radius: 8px; border: 1px solid transparent; white-space: nowrap;
 }
-.btn.primary { background: var(--gold); color: #1a1408; }
-.btn.primary:hover { background: var(--gold2); }
+.btn.primary { background: var(--grad); color: #fff; }
+.btn.primary:hover { background: var(--grad2); }
 .btn.ghost { background: var(--panel2); color: var(--text); border-color: var(--line); }
-.btn.ghost:hover { border-color: var(--gold); }
+.btn.ghost:hover { border-color: var(--purple); }
 nav .btn { padding: 7px 16px; font-size: 0.95rem; }
 
 .hero { padding: 96px 0 40px; }
 .hero .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
 h1 { font-size: 3.1rem; line-height: 1.25; margin: 0; letter-spacing: 0.02em; }
-h1 em { font-style: normal; color: var(--gold); display: block; }
+h1 em { font-style: normal; display: inline-block; background: linear-gradient(90deg, #8fdcab, #c3a6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
 .hero .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
 .note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
@@ -73,7 +75,7 @@ h1 em { font-style: normal; color: var(--gold); display: block; }
   padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--panel); color: var(--muted);
 }
-.tabs button[aria-selected="true"] { background: var(--panel2); color: var(--text); border-color: var(--gold); }
+.tabs button[aria-selected="true"] { background: var(--panel2); color: var(--text); border-color: var(--purple); }
 .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
 .stage img { max-width: 100%; height: auto; border-radius: 8px; }
 
@@ -91,27 +93,27 @@ h2 em { font-style: normal; color: var(--muted); display: block; }
 .card.wide { grid-column: span 2; }
 .card.full { grid-column: 1 / -1; }
 .card h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 1.15rem; }
-.card h3 i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); color: var(--gold); font-size: 0.9rem; }
+.card h3 i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: rgba(143, 220, 171, 0.08); border: 1px solid #2f5a48; color: var(--green); font-size: 0.9rem; }
 .card p { color: var(--muted); margin: 0; }
 .card img { max-width: 100%; height: auto; border-radius: 8px; margin-top: 14px; }
 
 .picker .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-.picker .group span { width: 3em; color: var(--gold); font-weight: bold; }
+.picker .group span { width: 3em; color: var(--green); font-weight: bold; }
 .picker button { font: inherit; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 8px; padding: 6px 16px; cursor: pointer; }
-.picker button[aria-pressed="true"] { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: bold; }
+.picker button[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; font-weight: bold; }
 .picker img { display: block; max-width: 100%; height: auto; margin-top: 8px; border-radius: 8px; }
 .small { font-size: 0.85rem; color: var(--muted); }
 
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .steps li { counter-increment: step; display: flex; gap: 14px; align-items: baseline; }
-.steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--gold); color: var(--gold); font-weight: bold; font-size: 0.9rem; }
+.steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--grad); color: #fff; font-weight: bold; font-size: 0.9rem; }
 .download { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 
 .faq dt { font-weight: bold; margin-top: 18px; }
 .faq dd { margin: 4px 0 0; color: var(--muted); }
 
 details.about { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0 24px; }
-details.about summary { cursor: pointer; color: var(--gold); font-size: 1.4rem; font-weight: bold; padding: 18px 0; }
+details.about summary { cursor: pointer; color: var(--purple); font-size: 1.4rem; font-weight: bold; padding: 18px 0; }
 details.about[open] { padding-bottom: 24px; }
 .sponsor { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0 0; }
 .sponsor div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; width: 250px; }
