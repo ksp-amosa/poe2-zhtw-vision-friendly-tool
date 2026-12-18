@@ -144,7 +144,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
     </div>
     <div class="actions">
       <a class="btn primary" href="#download">下載</a>
-      <a class="btn ghost" href="#support" data-support>支持贊助</a>
+      <a class="btn ghost" href="#about" data-about>關於作者</a>
     </div>
   </div>
 </nav>
@@ -156,7 +156,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
       <p>更換 Path of Exile 2 繁體中文介面的字型，把天賦說明、數值比較這些原本太小的字放大。免費、開放原始碼，隨時可以還原。</p>
       <div class="buttons">
         <a class="btn primary" href="#download">下載</a>
-        <a class="btn ghost" href="#support" data-support>支持贊助</a>
+        <a class="btn ghost" href="#about" data-about>關於作者</a>
       </div>
       <p class="note">Windows 10／11・只支援官網下載的獨立版</p>
     </div>
@@ -302,7 +302,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
         <li>授權：GPL-3.0-or-later，原始碼在下載檔裡的 <code>source.zip</code>。</li>
         <li><a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool">GitHub 專案頁</a></li>
       </ul>
-      <h3 id="support">支持贊助</h3>
+      <h3 id="support">贊助</h3>
       <p>工具免費使用。如果覺得有幫助，歡迎贊助支持，金額隨意。台灣玩家可以用歐付寶或 TWQR；<strong>非台灣玩家建議使用 Ko-fi</strong>，可以刷卡或用 PayPal。</p>
       <div class="sponsor">
         <div>
@@ -351,15 +351,14 @@ document.querySelectorAll("[data-shot]").forEach(b => b.addEventListener("click"
   document.querySelectorAll("[data-shot]").forEach(x => x.setAttribute("aria-selected", x === b));
 }));
 
-function openSupport(event) {
-  const about = document.getElementById("about");
-  about.open = true;
+function openAbout(target, event) {
+  document.getElementById("about").open = true;
   if (event) event.preventDefault();
-  document.getElementById("support").scrollIntoView({ behavior: "smooth" });
-  history.replaceState(null, "", "#support");
+  document.getElementById(target).scrollIntoView({ behavior: "smooth" });
+  history.replaceState(null, "", "#" + target);
 }
-document.querySelectorAll("[data-support]").forEach(a => a.addEventListener("click", openSupport));
-if (location.hash === "#support") openSupport();
+document.querySelectorAll("[data-about]").forEach(a => a.addEventListener("click", e => openAbout("about", e)));
+if (location.hash === "#about" || location.hash === "#support") openAbout(location.hash.slice(1));
 </script>
 </body>
 </html>
