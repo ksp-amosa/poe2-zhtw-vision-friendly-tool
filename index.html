@@ -4,19 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PoE2 繁中視力友善工具</title>
+<link rel="icon" type="image/png" href="media/icon_64.png">
+<meta property="og:image" content="https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/media/banner_1200x300.png">
 <meta name="description" content="更換 Path of Exile 2 繁體中文介面的字型，放大原本太小的文字。免費、開放原始碼。">
 <style>
 :root {
-  --bg: #121318;
-  --panel: #1b1c23;
-  --line: #3a3427;
+  --bg: #0f0f12;
+  --panel: #18181d;
+  --panel2: #1f1f26;
+  --line: #2c2a31;
   --gold: #d9b45a;
+  --gold2: #ecc76b;
   --text: #ece6d6;
-  --muted: #b9b1a0;
+  --muted: #a8a196;
   --warn: #e0866a;
+  --nav: 68px;
 }
 * { box-sizing: border-box; }
-html { font-size: 18px; }
+html { font-size: 18px; scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
@@ -25,200 +30,304 @@ body {
   line-height: 1.75;
 }
 a { color: var(--gold); }
-main { max-width: 900px; margin: 0 auto; padding: 0 20px 64px; }
-header { text-align: center; padding: 56px 20px 32px; border-bottom: 1px solid var(--line); }
-h1 { color: var(--gold); font-size: 2.2rem; margin: 0 0 8px; letter-spacing: 0.05em; }
-h2 { color: var(--gold); font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-h3 { font-size: 1.15rem; margin: 28px 0 8px; }
-.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
-.button {
-  display: inline-block;
-  background: var(--gold);
-  color: #1a1408;
-  font-weight: bold;
-  font-size: 1.1rem;
-  text-decoration: none;
-  padding: 12px 32px;
-  border-radius: 8px;
+section, [id] { scroll-margin-top: calc(var(--nav) + 16px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+nav {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--nav);
+  background: rgba(15, 15, 18, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-.button:hover { background: #ecc76b; }
-.small { font-size: 0.9rem; color: var(--muted); }
-.warning {
-  background: #2a1c18;
-  border: 2px solid var(--warn);
-  border-radius: 10px;
-  padding: 16px 22px;
-  margin: 32px 0 0;
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: bold; font-size: 1.05rem; white-space: nowrap; }
+.brand img { width: 36px; height: 36px; }
+.links { display: flex; gap: 22px; margin-left: auto; }
+.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.links a:hover { color: var(--gold); }
+.actions { display: flex; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-weight: bold; text-decoration: none; cursor: pointer;
+  padding: 10px 22px; border-radius: 8px; border: 1px solid transparent; white-space: nowrap;
 }
+.btn.primary { background: var(--gold); color: #1a1408; }
+.btn.primary:hover { background: var(--gold2); }
+.btn.ghost { background: var(--panel2); color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--gold); }
+nav .btn { padding: 7px 16px; font-size: 0.95rem; }
+
+.hero { padding: 96px 0 40px; }
+.hero .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+h1 { font-size: 3.1rem; line-height: 1.25; margin: 0; letter-spacing: 0.02em; }
+h1 em { font-style: normal; color: var(--gold); display: block; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
+.hero .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 56px 0 16px; }
+.tabs button {
+  font: inherit; font-size: 0.95rem; font-weight: bold; cursor: pointer;
+  padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--muted);
+}
+.tabs button[aria-selected="true"] { background: var(--panel2); color: var(--text); border-color: var(--gold); }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; text-align: center; }
+.stage img { max-width: 100%; height: auto; border-radius: 8px; }
+
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 2.1rem; line-height: 1.3; margin: 0 0 12px; }
+h2 em { font-style: normal; color: var(--muted); display: block; }
+.lead { color: var(--muted); margin: 0 0 32px; }
+
+.warning { background: #22160f; border: 1px solid var(--warn); border-radius: 14px; padding: 18px 24px; margin: 40px 0 0; }
 .warning strong { color: var(--warn); }
-figure { margin: 20px 0; text-align: center; }
-figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
-figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
-ol, ul { padding-left: 1.4em; }
-li { margin: 6px 0; }
-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
-th { background: var(--panel); color: var(--gold); }
+.warning ul { margin: 6px 0 0; padding-left: 1.3em; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card.wide { grid-column: span 2; }
+.card.full { grid-column: 1 / -1; }
+.card h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 1.15rem; }
+.card h3 i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); color: var(--gold); font-size: 0.9rem; }
+.card p { color: var(--muted); margin: 0; }
+.card img { max-width: 100%; height: auto; border-radius: 8px; margin-top: 14px; }
+
+.picker .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.picker .group span { width: 3em; color: var(--gold); font-weight: bold; }
+.picker button { font: inherit; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 8px; padding: 6px 16px; cursor: pointer; }
+.picker button[aria-pressed="true"] { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: bold; }
+.picker img { display: block; max-width: 100%; height: auto; margin-top: 8px; border-radius: 8px; }
+.small { font-size: 0.85rem; color: var(--muted); }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.steps li { counter-increment: step; display: flex; gap: 14px; align-items: baseline; }
+.steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--gold); color: var(--gold); font-weight: bold; font-size: 0.9rem; }
+.download { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
 .faq dt { font-weight: bold; margin-top: 18px; }
 .faq dd { margin: 4px 0 0; color: var(--muted); }
-.picker { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
-.group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-.group span { width: 3em; color: var(--gold); font-weight: bold; }
-.group button { font: inherit; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 6px; padding: 6px 16px; cursor: pointer; }
-.group button[aria-pressed="true"] { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: bold; }
-.picker img { display: block; max-width: 100%; height: auto; margin-top: 6px; border-radius: 6px; }
-details.about { margin: 56px 0 0; border: 1px solid var(--line); border-radius: 10px; padding: 0 22px; }
-details.about summary { cursor: pointer; color: var(--gold); font-size: 1.5rem; font-weight: bold; padding: 14px 0; }
-.sponsor { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin: 20px 0; }
-.sponsor div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-align: center; width: 260px; }
+
+details.about { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0 24px; }
+details.about summary { cursor: pointer; color: var(--gold); font-size: 1.4rem; font-weight: bold; padding: 18px 0; }
+details.about[open] { padding-bottom: 24px; }
+.sponsor { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0 0; }
+.sponsor div { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; width: 250px; }
 .sponsor img { width: 200px; height: 200px; image-rendering: pixelated; background: #fff; border-radius: 6px; }
-footer { border-top: 1px solid var(--line); text-align: center; padding: 24px 20px 40px; font-size: 0.9rem; color: var(--muted); }
-code { background: var(--panel); padding: 1px 6px; border-radius: 4px; }
+
+code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; }
+footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20px 44px; font-size: 0.85rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .actions { margin-left: auto; }
+  .hero .intro, .download { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .card.wide { grid-column: auto; }
+  h1 { font-size: 2.3rem; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>PoE2 繁中視力友善工具</h1>
-  <p class="lead">更換 Path of Exile 2 繁體中文介面的字型，把原本太小的文字放大。</p>
-  <a class="button" href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases/latest">下載最新版</a>
-  <p class="small">免費・Windows 10／11・只支援官網下載的獨立版</p>
-</header>
-<main>
-  <div class="warning">
-    <p><strong>使用前請注意</strong></p>
-    <ul>
-      <li>這是非官方工具，會修改遊戲檔案 <code>Content.ggpk</code>。GGG 的服務條款禁止修改遊戲檔案，<strong>使用後帳號可能被警告或封鎖</strong>，重要的帳號請不要使用。</li>
-      <li>為了不讓遊戲啟動時把字型還原，工具會保留資料夾原本的檢查碼，遊戲因此不會發現檔案被改過。這不代表不會被偵測。</li>
-      <li>只更換字型與文字大小，不讀寫遊戲記憶體、不注入程式。</li>
-      <li>這是個人自用的工具，免費分享，不保證提供疑難排解或後續更新。</li>
-    </ul>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="media/icon_64.png" alt="" width="36" height="36">PoE2 繁中視力友善工具</a>
+    <div class="links">
+      <a href="#features">功能</a>
+      <a href="#fonts">字體</a>
+      <a href="#download">安裝</a>
+      <a href="#faq">常見問題</a>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#download">下載</a>
+      <a class="btn ghost" href="#support" data-support>支持贊助</a>
+    </div>
   </div>
+</nav>
 
-  <figure>
-    <img src="media/a1-options.png" alt="選項畫面，左邊是原本的字型，右邊是安裝後" width="820" height="609">  </figure>
-
-  <h2>主要功能</h2>
-  <h3>放大真正難讀的小字</h3>
-  <ul>
-    <li>天賦說明、數值比較、關鍵字說明等小字明顯放大，原本就夠大的標題只略為放大。</li>
-    <li>大小有「均衡」和「最大」兩種，會依遊戲的解析度自動調整（主要在 1920x1080 測試）。</li>
-    <li>地上掉落物品的名稱也會換成你選的字體，大小維持原本，由遊戲內的物品過濾器控制。</li>
-  </ul>
-  <figure>
-    <img src="media/a2-passive.png" alt="安裝後的天賦說明、數值比較與關鍵字說明" width="660" height="575" loading="lazy">
-  </figure>
-
-  <h3>中文、英數字體可以混搭</h3>
-  <p>中文有三種字體；英文、數字與半形符號可以另外選字體，包括另外兩種中文字體的英數和兩種奇幻風字體。同一種英數選擇，搭配哪個中文字體看起來都一樣；全形中文標點維持中文字體。點下面的按鈕看看組合效果：</p>
-  <div class="picker">
-    <div class="group" role="radiogroup" aria-label="中文字體">
-      <span>中文</span>
-      <button type="button" data-zh="0" aria-pressed="true">香菜體</button>
-      <button type="button" data-zh="1" aria-pressed="false">思源黑體</button>
-      <button type="button" data-zh="2" aria-pressed="false">粉圓</button>
+<div id="top" class="hero">
+  <div class="wrap intro">
+    <h1>看得清楚的<em>繁中介面。</em></h1>
+    <div>
+      <p>更換 Path of Exile 2 繁體中文介面的字型，把天賦說明、數值比較這些原本太小的字放大。免費、開放原始碼，隨時可以還原。</p>
+      <div class="buttons">
+        <a class="btn primary" href="#download">下載</a>
+        <a class="btn ghost" href="#support" data-support>支持贊助</a>
+      </div>
+      <p class="note">Windows 10／11・只支援官網下載的獨立版</p>
     </div>
-    <div class="group" role="radiogroup" aria-label="英文與數字的字體">
-      <span>英數</span>
-      <button type="button" data-en="0" aria-pressed="true">原本</button>
-      <button type="button" data-en="1" aria-pressed="false">香菜體</button>
-      <button type="button" data-en="2" aria-pressed="false">思源黑體</button>
-      <button type="button" data-en="3" aria-pressed="false">粉圓</button>
-      <button type="button" data-en="4" aria-pressed="false">Cinzel</button>
-      <button type="button" data-en="5" aria-pressed="false">Almendra SC</button>
-    </div>
-    <img id="mix" src="media/mix-00.png" alt="香菜體＋原本的示範" width="760" height="196">
-    <p id="mix-note" class="small"></p>
   </div>
-  <table>
-    <tr><th>中文字體</th><th>特色</th></tr>
-    <tr><td>香菜體</td><td>手寫風格，英文數字等寬</td></tr>
-    <tr><td>思源黑體</td><td>和遊戲原本的字型最接近</td></tr>
-    <tr><td>粉圓</td><td>圓體，柔和好讀</td></tr>
-    <tr><th>英數與半形符號</th><th>特色</th></tr>
-    <tr><td>原本</td><td>英數與半形符號用中文字體自己的</td></tr>
-    <tr><td>香菜體／思源黑體／粉圓</td><td>改用另一種中文字體的英文與數字</td></tr>
-    <tr><td>Cinzel</td><td>羅馬碑刻風，類似 Diablo</td></tr>
-    <tr><td>Almendra SC</td><td>書法奇幻風</td></tr>
-  </table>
-  <figure>
-    <img src="media/a3-fonts.png" alt="所有組合的示意圖" width="1074" height="975" loading="lazy">
-  </figure>
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-shot="a1-options.png">選項畫面</button>
+      <button type="button" role="tab" aria-selected="false" data-shot="a2-passive.png">天賦說明</button>
+      <button type="button" role="tab" aria-selected="false" data-shot="a3-fonts.png">字體組合</button>
+      <button type="button" role="tab" aria-selected="false" data-shot="b1-install.gif">安裝示範</button>
+    </div>
+    <div class="stage"><img id="shot" src="media/a1-options.png" alt="選項畫面" width="820" height="609"></div>
+    <div class="warning">
+      <strong>使用前請注意</strong>
+      <ul>
+        <li>這是非官方工具，會修改遊戲檔案 <code>Content.ggpk</code>。GGG 的服務條款禁止修改遊戲檔案，<strong>使用後帳號可能被警告或封鎖</strong>，重要的帳號請不要使用。</li>
+        <li>為了不讓遊戲啟動時把字型還原，工具會保留資料夾原本的檢查碼，遊戲因此不會發現檔案被改過。這不代表不會被偵測。</li>
+        <li>只更換字型與文字大小，不讀寫遊戲記憶體、不注入程式。</li>
+        <li>這是個人自用的工具，免費分享，不保證提供疑難排解或後續更新。</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-  <h3>可以還原</h3>
-  <p>安裝前會先備份要修改的部分，隨時可以換回遊戲原本的字型。</p>
-
-  <h2>安裝</h2>
-  <ol>
-    <li>下載 <code>poe2-zhtw-vision-friendly-tool-x.x.x.zip</code>，<strong>整個解壓縮</strong>。</li>
-    <li>完全關閉遊戲，雙擊 <code>PoE2VisionFriendly.bat</code>。</li>
-    <li>看完免責聲明，同意才輸入 <code>Y</code>。</li>
-    <li>選「1. 安裝字型」，依序選中文字體、英文字體、大小，確認後安裝。</li>
-    <li>照平常的方式開啟遊戲。</li>
-  </ol>
-  <figure>
-    <img src="media/b1-install.gif" alt="安裝示範動圖" width="660" height="575" loading="lazy">
-  </figure>
-  <p class="small">第一次使用會詢問是否下載解壓縮元件（約 5 MB）。程式沒有購買數位簽章，Windows 可能跳出 SmartScreen 警告。</p>
-
-  <h2>更新與還原</h2>
-  <ul>
-    <li><strong>更新工具</strong>：開啟時會自動檢查新版本，選單的「3」顯示目前是不是最新版。同意後才會下載，確認是作者的簽章才安裝，完成後自動開啟新版。</li>
-    <li><strong>遊戲更新後字型不見了</strong>：再執行一次安裝就好。</li>
-    <li><strong>還原</strong>：關閉遊戲，選「2. 還原成遊戲原本的字型」。</li>
-  </ul>
-  <figure>
-    <img src="media/b2-update.gif" alt="更新示範動圖" width="660" height="575" loading="lazy">
-  </figure>
-
-  <h2>常見問題</h2>
-  <dl class="faq">
-    <dt>找不到遊戲？</dt>
-    <dd>工具會自動尋找常見的安裝位置。找不到時，把遊戲資料夾拖進視窗就可以。</dd>
-    <dt>支援 Steam 或 Epic 版嗎？</dt>
-    <dd>不支援，檔案格式不同。</dd>
-    <dt>會改到 Windows 或其他程式的字型嗎？</dt>
-    <dd>不會，只修改遊戲檔案。</dd>
-    <dt>地上掉落物品的字為什麼沒有變大？</dt>
-    <dd>掉落物在地上的文字大小由遊戲內的物品過濾器管理，本工具只更換字體，大小維持遊戲原本的設定。想調整大小，請修改物品過濾器。</dd>
-    <dt>為什麼有些字沒有變大？</dt>
-    <dd>部分文字的大小寫死在遊戲程式裡，只能放大到不影響排版的程度。</dd>
-    <dt>遊戲無法開啟怎麼辦？</dt>
-    <dd>先用工具還原；備份遺失時，執行遊戲資料夾裡的 <code>PackCheck.exe</code> 修復。</dd>
-  </dl>
-
-  <details class="about">
-    <summary>關於作者</summary>
-    <ul>
-      <li>作者：Amosa Yang（<a href="https://www.twitch.tv/amosa2001">twitch.tv/amosa2001</a>）</li>
-      <li>開發：由 Amosa Yang 與 Claude Opus（Anthropic 的 AI）協作完成。若您對 AI 輔助開發的軟體有疑慮，請勿下載使用。</li>
-      <li>授權：GPL-3.0-or-later，原始碼在下載檔裡的 <code>source.zip</code>。</li>
-      <li><a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool">GitHub 專案頁</a>・<a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases">所有版本</a></li>
-    </ul>
-    <h3>支持作者</h3>
-    <p>工具免費使用。如果覺得有幫助，歡迎贊助支持，金額隨意。台灣玩家可以用歐付寶或 TWQR；<strong>非台灣玩家建議使用 Ko-fi</strong>，可以刷卡或用 PayPal。</p>
-    <div class="sponsor">
-      <div>
-        <img src="media/sponsor-kofi.png" alt="Ko-fi 贊助 QR Code" width="200" height="200" loading="lazy">
-        <p><a href="https://ko-fi.com/amosa">Ko-fi（非台灣玩家）</a></p>
+<section id="features">
+  <div class="wrap">
+    <h2>只放大真正難讀的字。<em>其他介面維持原樣。</em></h2>
+    <p class="lead">不改視窗和按鈕的大小，只換字型、調整字級。</p>
+    <div class="grid">
+      <div class="card wide">
+        <h3><i>大</i>放大小字</h3>
+        <p>天賦說明、數值比較、關鍵字說明等小字明顯放大，原本就夠大的標題只略為放大。大小有「均衡」和「最大」兩種，會依遊戲解析度自動調整（主要在 1920x1080 測試）。</p>
+        <img src="media/a2-passive.png" alt="安裝後的天賦說明、數值比較與關鍵字說明" width="660" height="575" loading="lazy">
       </div>
-      <div>
-        <img src="media/sponsor-opay.png" alt="歐付寶贊助 QR Code" width="200" height="200" loading="lazy">
-        <p><a href="https://payment.opay.tw/Broadcaster/Donate/E2AC18D3319DD2551460346403DAC5E6">歐付寶贊助網頁</a></p>
+      <div class="card">
+        <h3><i>地</i>掉落物維持原本大小</h3>
+        <p>地上掉落物品的名稱會換成你選的字體，大小則交給遊戲內的物品過濾器控制。</p>
       </div>
-      <div>
-        <img src="media/sponsor-twqr.png" alt="TWQR 行動支付 QR Code" width="200" height="200" loading="lazy">
-        <p>TWQR 行動支付</p>
+      <div class="card">
+        <h3><i>原</i>隨時可以還原</h3>
+        <p>安裝前會先備份要修改的部分，選「2. 還原」就能換回遊戲原本的字型。</p>
+      </div>
+      <div class="card">
+        <h3><i>新</i>工具內更新</h3>
+        <p>開啟時自動檢查新版本，同意後才下載，確認是作者的簽章才安裝。</p>
+      </div>
+      <div class="card">
+        <h3><i>安</i>不碰遊戲記憶體</h3>
+        <p>只修改遊戲檔案裡的字型與字級設定，不讀寫記憶體、不注入程式。</p>
       </div>
     </div>
-  </details>
-</main>
+  </div>
+</section>
+
+<section id="fonts">
+  <div class="wrap">
+    <h2>中文、英數字體自由混搭。<em>點選看看組合效果。</em></h2>
+    <p class="lead">中文有三種字體；英文、數字與半形符號可以另外選字體。同一種英數選擇，搭配哪個中文字體看起來都一樣；全形中文標點維持中文字體。</p>
+    <div class="card picker">
+      <div class="group" role="radiogroup" aria-label="中文字體">
+        <span>中文</span>
+        <button type="button" data-zh="0" aria-pressed="true">香菜體</button>
+        <button type="button" data-zh="1" aria-pressed="false">思源黑體</button>
+        <button type="button" data-zh="2" aria-pressed="false">粉圓</button>
+      </div>
+      <div class="group" role="radiogroup" aria-label="英文與數字的字體">
+        <span>英數</span>
+        <button type="button" data-en="0" aria-pressed="true">原本</button>
+        <button type="button" data-en="1" aria-pressed="false">香菜體</button>
+        <button type="button" data-en="2" aria-pressed="false">思源黑體</button>
+        <button type="button" data-en="3" aria-pressed="false">粉圓</button>
+        <button type="button" data-en="4" aria-pressed="false">Cinzel</button>
+        <button type="button" data-en="5" aria-pressed="false">Almendra SC</button>
+      </div>
+      <img id="mix" src="media/mix-00.png" alt="香菜體＋原本的示範" width="760" height="196">
+      <p id="mix-note" class="small"></p>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h3><i>香</i>香菜體</h3><p>手寫風格，英文數字等寬。</p></div>
+      <div class="card"><h3><i>思</i>思源黑體</h3><p>和遊戲原本的字型最接近。</p></div>
+      <div class="card"><h3><i>粉</i>粉圓</h3><p>圓體，柔和好讀。</p></div>
+      <div class="card"><h3><i>C</i>Cinzel</h3><p>英數用，羅馬碑刻風，類似 Diablo。</p></div>
+      <div class="card"><h3><i>A</i>Almendra SC</h3><p>英數用，書法奇幻風。</p></div>
+      <div class="card"><h3><i>混</i>中文字體的英數</h3><p>英數也可以改用另一種中文字體的英文與數字。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>下載與安裝。<em>解壓縮、執行、選擇就完成。</em></h2>
+    <p class="lead">免費下載，整個解壓縮後執行，依畫面選擇即可。</p>
+    <div class="download">
+      <div class="card">
+        <a class="btn primary" href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases/latest">前往下載最新版</a>
+        <p class="small" style="margin:10px 0 20px">GitHub 發布頁・<a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases">所有版本</a></p>
+        <ol class="steps">
+          <li><span>下載 <code>poe2-zhtw-vision-friendly-tool-x.x.x.zip</code>，<strong>整個解壓縮</strong>。</span></li>
+          <li><span>完全關閉遊戲，雙擊 <code>PoE2VisionFriendly.bat</code>。</span></li>
+          <li><span>看完免責聲明，同意才輸入 <code>Y</code>。</span></li>
+          <li><span>選「1. 安裝字型」，依序選中文字體、英數字體、大小，確認後安裝。</span></li>
+          <li><span>照平常的方式開啟遊戲。</span></li>
+        </ol>
+        <p class="small" style="margin-top:18px">第一次使用會詢問是否下載解壓縮元件（約 5 MB）。程式沒有購買數位簽章，Windows 可能跳出 SmartScreen 警告。</p>
+        <p class="small"><strong>已有舊版：</strong>開啟工具選「3. 更新」。更新後要再選一次「1. 安裝字型」，新版的字型調整才會套用到遊戲。</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <img src="media/b1-install.gif" alt="安裝示範動圖" width="660" height="602" loading="lazy" style="margin-top:0">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <dl class="faq">
+      <dt>找不到遊戲？</dt>
+      <dd>工具會自動尋找常見的安裝位置。找不到時，把遊戲資料夾拖進視窗就可以。</dd>
+      <dt>支援 Steam 或 Epic 版嗎？</dt>
+      <dd>不支援，檔案格式不同。</dd>
+      <dt>會改到 Windows 或其他程式的字型嗎？</dt>
+      <dd>不會，只修改遊戲檔案。</dd>
+      <dt>地上掉落物品的字為什麼沒有變大？</dt>
+      <dd>掉落物在地上的文字大小由遊戲內的物品過濾器管理，本工具只更換字體，大小維持遊戲原本的設定。想調整大小，請修改物品過濾器。</dd>
+      <dt>為什麼有些字沒有變大，或擠出框外？</dt>
+      <dd>工具不改視窗和框的大小。部分文字的大小寫死在遊戲程式裡，只能放大到不影響排版的程度；少數固定寬度的框，字放大後可能會擠出一點。</dd>
+      <dt>遊戲更新後字型不見了？</dt>
+      <dd>再執行一次安裝就好。</dd>
+      <dt>遊戲無法開啟怎麼辦？</dt>
+      <dd>先用工具還原；備份遺失時，執行遊戲資料夾裡的 <code>PackCheck.exe</code> 修復。</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <details class="about" id="about">
+      <summary>關於作者</summary>
+      <ul>
+        <li>作者：Amosa Yang（<a href="https://www.twitch.tv/amosa2001">twitch.tv/amosa2001</a>）</li>
+        <li>開發：由 Amosa Yang 與 Claude Opus（Anthropic 的 AI）協作完成。若您對 AI 輔助開發的軟體有疑慮，請勿下載使用。</li>
+        <li>授權：GPL-3.0-or-later，原始碼在下載檔裡的 <code>source.zip</code>。</li>
+        <li><a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool">GitHub 專案頁</a></li>
+      </ul>
+      <h3 id="support">支持贊助</h3>
+      <p>工具免費使用。如果覺得有幫助，歡迎贊助支持，金額隨意。台灣玩家可以用歐付寶或 TWQR；<strong>非台灣玩家建議使用 Ko-fi</strong>，可以刷卡或用 PayPal。</p>
+      <div class="sponsor">
+        <div>
+          <img src="media/sponsor-kofi.png" alt="Ko-fi 贊助 QR Code" width="200" height="200" loading="lazy">
+          <p><a href="https://ko-fi.com/amosa">Ko-fi（非台灣玩家）</a></p>
+        </div>
+        <div>
+          <img src="media/sponsor-opay.png" alt="歐付寶贊助 QR Code" width="200" height="200" loading="lazy">
+          <p><a href="https://payment.opay.tw/Broadcaster/Donate/E2AC18D3319DD2551460346403DAC5E6">歐付寶贊助網頁</a></p>
+        </div>
+        <div>
+          <img src="media/sponsor-twqr.png" alt="TWQR 行動支付 QR Code" width="200" height="200" loading="lazy">
+          <p>TWQR 行動支付</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
 <footer>
   Path of Exile 是 Grinding Gear Games 的商標。本工具與 Grinding Gear Games 及各地區代理商無關。
 </footer>
+
 <script>
 const zh = ["香菜體", "思源黑體", "粉圓"], en = ["原本", "香菜體", "思源黑體", "粉圓", "Cinzel", "Almendra SC"];
-let pick = { zh: 0, en: 0 };
-function show() {
+const pick = { zh: 0, en: 0 };
+function showMix() {
   const img = document.getElementById("mix");
   img.src = `media/mix-${pick.zh}${pick.en}.png`;
   img.alt = `${zh[pick.zh]}＋${en[pick.en]}的示範`;
@@ -228,9 +337,27 @@ function show() {
 }
 document.querySelectorAll("[data-zh],[data-en]").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.zh) pick.zh = +b.dataset.zh; else pick.en = +b.dataset.en;
-  show();
+  showMix();
 }));
-show();
+showMix();
+
+document.querySelectorAll("[data-shot]").forEach(b => b.addEventListener("click", () => {
+  const img = document.getElementById("shot");
+  img.src = "media/" + b.dataset.shot;
+  img.alt = b.textContent;
+  img.removeAttribute("width"); img.removeAttribute("height");
+  document.querySelectorAll("[data-shot]").forEach(x => x.setAttribute("aria-selected", x === b));
+}));
+
+function openSupport(event) {
+  const about = document.getElementById("about");
+  about.open = true;
+  if (event) event.preventDefault();
+  document.getElementById("support").scrollIntoView({ behavior: "smooth" });
+  history.replaceState(null, "", "#support");
+}
+document.querySelectorAll("[data-support]").forEach(a => a.addEventListener("click", openSupport));
+if (location.hash === "#support") openSupport();
 </script>
 </body>
 </html>
