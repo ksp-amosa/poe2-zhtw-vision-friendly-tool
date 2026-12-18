@@ -1,3 +1,5 @@
+![PoE2 繁中視力友善工具](media/banner_1200x300.png)
+
 # PoE2 繁中視力友善工具
 
 讓 Path of Exile 2 的繁體中文介面更好閱讀：更換字型，並放大原本太小的文字。
@@ -22,7 +24,7 @@
 
 ## 安裝
 
-1. 到 [Releases](https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases/latest) 下載 `poe2-zhtw-vision-friendly-tool-x.x.x.zip`，**整個解壓縮**。
+1. 到 [網站的下載區](https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/#download) 下載 `poe2-zhtw-vision-friendly-tool-x.x.x.zip`，**整個解壓縮**。
 2. 完全關閉遊戲，雙擊 `PoE2VisionFriendly.bat`。
 3. 閱讀並同意免責聲明。
 4. 選「1. 安裝字型」，依序選擇中文字體、英文字體、大小，確認後安裝。
