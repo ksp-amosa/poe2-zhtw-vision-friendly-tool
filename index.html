@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 繁中視力友善工具</title>
+<meta name="description" content="更換 Path of Exile 2 繁體中文介面的字型，放大原本太小的文字。免費、開放原始碼。">
+<style>
+:root {
+  --bg: #121318;
+  --panel: #1b1c23;
+  --line: #3a3427;
+  --gold: #d9b45a;
+  --text: #ece6d6;
+  --muted: #b9b1a0;
+  --warn: #e0866a;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.75;
+}
+a { color: var(--gold); }
+main { max-width: 900px; margin: 0 auto; padding: 0 20px 64px; }
+header { text-align: center; padding: 56px 20px 32px; border-bottom: 1px solid var(--line); }
+h1 { color: var(--gold); font-size: 2.2rem; margin: 0 0 8px; letter-spacing: 0.05em; }
+h2 { color: var(--gold); font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: #1a1408;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+}
+.button:hover { background: #ecc76b; }
+.small { font-size: 0.9rem; color: var(--muted); }
+.warning {
+  background: #2a1c18;
+  border: 2px solid var(--warn);
+  border-radius: 10px;
+  padding: 16px 22px;
+  margin: 32px 0 0;
+}
+.warning strong { color: var(--warn); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+ol, ul { padding-left: 1.4em; }
+li { margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: var(--panel); color: var(--gold); }
+.faq dt { font-weight: bold; margin-top: 18px; }
+.faq dd { margin: 4px 0 0; color: var(--muted); }
+.picker { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.group span { width: 3em; color: var(--gold); font-weight: bold; }
+.group button { font: inherit; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 6px; padding: 6px 16px; cursor: pointer; }
+.group button[aria-pressed="true"] { background: var(--gold); color: #1a1408; border-color: var(--gold); font-weight: bold; }
+.picker img { display: block; max-width: 100%; height: auto; margin-top: 6px; border-radius: 6px; }
+details.about { margin: 56px 0 0; border: 1px solid var(--line); border-radius: 10px; padding: 0 22px; }
+details.about summary { cursor: pointer; color: var(--gold); font-size: 1.5rem; font-weight: bold; padding: 14px 0; }
+.sponsor { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin: 20px 0; }
+.sponsor div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; text-align: center; width: 260px; }
+.sponsor img { width: 200px; height: 200px; image-rendering: pixelated; background: #fff; border-radius: 6px; }
+footer { border-top: 1px solid var(--line); text-align: center; padding: 24px 20px 40px; font-size: 0.9rem; color: var(--muted); }
+code { background: var(--panel); padding: 1px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PoE2 繁中視力友善工具</h1>
+  <p class="lead">更換 Path of Exile 2 繁體中文介面的字型，把原本太小的文字放大。</p>
+  <a class="button" href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases/latest">下載最新版</a>
+  <p class="small">免費・Windows 10／11・只支援官網下載的獨立版</p>
+</header>
+<main>
+  <div class="warning">
+    <p><strong>使用前請注意</strong></p>
+    <ul>
+      <li>這是非官方工具，會修改遊戲檔案 <code>Content.ggpk</code>。GGG 的服務條款禁止修改遊戲檔案，<strong>使用後帳號可能被警告或封鎖</strong>，重要的帳號請不要使用。</li>
+      <li>為了不讓遊戲啟動時把字型還原，工具會保留資料夾原本的檢查碼，遊戲因此不會發現檔案被改過。這不代表不會被偵測。</li>
+      <li>只更換字型與文字大小，不讀寫遊戲記憶體、不注入程式。</li>
+      <li>這是個人自用的工具，免費分享，不保證提供疑難排解或後續更新。</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="media/a1-options.png" alt="選項畫面，左邊是原本的字型，右邊是安裝後" width="820" height="609">  </figure>
+
+  <h2>主要功能</h2>
+  <h3>放大真正難讀的小字</h3>
+  <ul>
+    <li>天賦說明、數值比較、關鍵字說明等小字明顯放大，原本就夠大的標題只略為放大。</li>
+    <li>大小有「均衡」和「最大」兩種，會依遊戲的解析度自動調整（主要在 1920x1080 測試）。</li>
+    <li>地上掉落物品的名稱也會換成你選的字體，大小維持原本，由遊戲內的物品過濾器控制。</li>
+  </ul>
+  <figure>
+    <img src="media/a2-passive.png" alt="安裝後的天賦說明、數值比較與關鍵字說明" width="660" height="575" loading="lazy">
+  </figure>
+
+  <h3>中文、英數字體可以混搭</h3>
+  <p>中文有三種字體；英文、數字與半形符號可以另外選字體，包括另外兩種中文字體的英數和兩種奇幻風字體。同一種英數選擇，搭配哪個中文字體看起來都一樣；全形中文標點維持中文字體。點下面的按鈕看看組合效果：</p>
+  <div class="picker">
+    <div class="group" role="radiogroup" aria-label="中文字體">
+      <span>中文</span>
+      <button type="button" data-zh="0" aria-pressed="true">香菜體</button>
+      <button type="button" data-zh="1" aria-pressed="false">思源黑體</button>
+      <button type="button" data-zh="2" aria-pressed="false">粉圓</button>
+    </div>
+    <div class="group" role="radiogroup" aria-label="英文與數字的字體">
+      <span>英數</span>
+      <button type="button" data-en="0" aria-pressed="true">原本</button>
+      <button type="button" data-en="1" aria-pressed="false">香菜體</button>
+      <button type="button" data-en="2" aria-pressed="false">思源黑體</button>
+      <button type="button" data-en="3" aria-pressed="false">粉圓</button>
+      <button type="button" data-en="4" aria-pressed="false">Cinzel</button>
+      <button type="button" data-en="5" aria-pressed="false">Almendra SC</button>
+    </div>
+    <img id="mix" src="media/mix-00.png" alt="香菜體＋原本的示範" width="760" height="196">
+    <p id="mix-note" class="small"></p>
+  </div>
+  <table>
+    <tr><th>中文字體</th><th>特色</th></tr>
+    <tr><td>香菜體</td><td>手寫風格，英文數字等寬</td></tr>
+    <tr><td>思源黑體</td><td>和遊戲原本的字型最接近</td></tr>
+    <tr><td>粉圓</td><td>圓體，柔和好讀</td></tr>
+    <tr><th>英數與半形符號</th><th>特色</th></tr>
+    <tr><td>原本</td><td>英數與半形符號用中文字體自己的</td></tr>
+    <tr><td>香菜體／思源黑體／粉圓</td><td>改用另一種中文字體的英文與數字</td></tr>
+    <tr><td>Cinzel</td><td>羅馬碑刻風，類似 Diablo</td></tr>
+    <tr><td>Almendra SC</td><td>書法奇幻風</td></tr>
+  </table>
+  <figure>
+    <img src="media/a3-fonts.png" alt="所有組合的示意圖" width="1074" height="975" loading="lazy">
+  </figure>
+
+  <h3>可以還原</h3>
+  <p>安裝前會先備份要修改的部分，隨時可以換回遊戲原本的字型。</p>
+
+  <h2>安裝</h2>
+  <ol>
+    <li>下載 <code>poe2-zhtw-vision-friendly-tool-x.x.x.zip</code>，<strong>整個解壓縮</strong>。</li>
+    <li>完全關閉遊戲，雙擊 <code>PoE2VisionFriendly.bat</code>。</li>
+    <li>看完免責聲明，同意才輸入 <code>Y</code>。</li>
+    <li>選「1. 安裝字型」，依序選中文字體、英文字體、大小，確認後安裝。</li>
+    <li>照平常的方式開啟遊戲。</li>
+  </ol>
+  <figure>
+    <img src="media/b1-install.gif" alt="安裝示範動圖" width="660" height="575" loading="lazy">
+  </figure>
+  <p class="small">第一次使用會詢問是否下載解壓縮元件（約 5 MB）。程式沒有購買數位簽章，Windows 可能跳出 SmartScreen 警告。</p>
+
+  <h2>更新與還原</h2>
+  <ul>
+    <li><strong>更新工具</strong>：開啟時會自動檢查新版本，選單的「3」顯示目前是不是最新版。同意後才會下載，確認是作者的簽章才安裝，完成後自動開啟新版。</li>
+    <li><strong>遊戲更新後字型不見了</strong>：再執行一次安裝就好。</li>
+    <li><strong>還原</strong>：關閉遊戲，選「2. 還原成遊戲原本的字型」。</li>
+  </ul>
+  <figure>
+    <img src="media/b2-update.gif" alt="更新示範動圖" width="660" height="575" loading="lazy">
+  </figure>
+
+  <h2>常見問題</h2>
+  <dl class="faq">
+    <dt>找不到遊戲？</dt>
+    <dd>工具會自動尋找常見的安裝位置。找不到時，把遊戲資料夾拖進視窗就可以。</dd>
+    <dt>支援 Steam 或 Epic 版嗎？</dt>
+    <dd>不支援，檔案格式不同。</dd>
+    <dt>會改到 Windows 或其他程式的字型嗎？</dt>
+    <dd>不會，只修改遊戲檔案。</dd>
+    <dt>地上掉落物品的字為什麼沒有變大？</dt>
+    <dd>掉落物在地上的文字大小由遊戲內的物品過濾器管理，本工具只更換字體，大小維持遊戲原本的設定。想調整大小，請修改物品過濾器。</dd>
+    <dt>為什麼有些字沒有變大？</dt>
+    <dd>部分文字的大小寫死在遊戲程式裡，只能放大到不影響排版的程度。</dd>
+    <dt>遊戲無法開啟怎麼辦？</dt>
+    <dd>先用工具還原；備份遺失時，執行遊戲資料夾裡的 <code>PackCheck.exe</code> 修復。</dd>
+  </dl>
+
+  <details class="about">
+    <summary>關於作者</summary>
+    <ul>
+      <li>作者：Amosa Yang（<a href="https://www.twitch.tv/amosa2001">twitch.tv/amosa2001</a>）</li>
+      <li>開發：由 Amosa Yang 與 Claude Opus（Anthropic 的 AI）協作完成。若您對 AI 輔助開發的軟體有疑慮，請勿下載使用。</li>
+      <li>授權：GPL-3.0-or-later，原始碼在下載檔裡的 <code>source.zip</code>。</li>
+      <li><a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool">GitHub 專案頁</a>・<a href="https://github.com/ksp-amosa/poe2-zhtw-vision-friendly-tool/releases">所有版本</a></li>
+    </ul>
+    <h3>支持作者</h3>
+    <p>工具免費使用。如果覺得有幫助，歡迎贊助支持，金額隨意。台灣玩家可以用歐付寶或 TWQR；<strong>非台灣玩家建議使用 Ko-fi</strong>，可以刷卡或用 PayPal。</p>
+    <div class="sponsor">
+      <div>
+        <img src="media/sponsor-kofi.png" alt="Ko-fi 贊助 QR Code" width="200" height="200" loading="lazy">
+        <p><a href="https://ko-fi.com/amosa">Ko-fi（非台灣玩家）</a></p>
+      </div>
+      <div>
+        <img src="media/sponsor-opay.png" alt="歐付寶贊助 QR Code" width="200" height="200" loading="lazy">
+        <p><a href="https://payment.opay.tw/Broadcaster/Donate/E2AC18D3319DD2551460346403DAC5E6">歐付寶贊助網頁</a></p>
+      </div>
+      <div>
+        <img src="media/sponsor-twqr.png" alt="TWQR 行動支付 QR Code" width="200" height="200" loading="lazy">
+        <p>TWQR 行動支付</p>
+      </div>
+    </div>
+  </details>
+</main>
+<footer>
+  Path of Exile 是 Grinding Gear Games 的商標。本工具與 Grinding Gear Games 及各地區代理商無關。
+</footer>
+<script>
+const zh = ["香菜體", "思源黑體", "粉圓"], en = ["原本", "香菜體", "思源黑體", "粉圓", "Cinzel", "Almendra SC"];
+let pick = { zh: 0, en: 0 };
+function show() {
+  const img = document.getElementById("mix");
+  img.src = `media/mix-${pick.zh}${pick.en}.png`;
+  img.alt = `${zh[pick.zh]}＋${en[pick.en]}的示範`;
+  document.getElementById("mix-note").textContent = `中文：${zh[pick.zh]}　英數：${en[pick.en]}（示意圖，照遊戲「均衡」的字級繪製）`;
+  document.querySelectorAll("[data-zh]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zh == pick.zh));
+  document.querySelectorAll("[data-en]").forEach(b => b.setAttribute("aria-pressed", b.dataset.en == pick.en));
+}
+document.querySelectorAll("[data-zh],[data-en]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.zh) pick.zh = +b.dataset.zh; else pick.en = +b.dataset.en;
+  show();
+}));
+show();
+</script>
+</body>
+</html>
