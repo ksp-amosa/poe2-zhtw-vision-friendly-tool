@@ -49,7 +49,9 @@
 
 英文、數字與半形符號可以換成另一種字體，和中文字體混搭；同一種英數選擇搭配哪個中文字體看起來都一樣。全形中文標點維持中文字體。[網頁](https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/)上可以點選看每種組合的效果。
 
-大小有「均衡」和「最大」兩種，會依遊戲目前的解析度自動調整。
+大小可以選「均衡」，或到[網站的「自訂文字大小」](https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/#custom)用拉桿逐項調整，複製設定字串後在工具裡選「自訂」貼上。
+
+![網站自訂文字大小的操作示範](media/b3-custom.gif)
 
 ![所有組合的示意圖](media/a3-fonts.png)
 
