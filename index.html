@@ -117,6 +117,49 @@ h2 em { font-style: normal; color: var(--muted); display: block; }
 .steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--grad); color: #fff; font-weight: bold; font-size: 0.9rem; }
 .download { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 
+.tuner { display: grid; gap: 12px; }
+.tune-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tune-tabs button { font: inherit; font-size: 0.9rem; cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+.tune-tabs button b { color: var(--green); font-weight: normal; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.tune-tabs button[aria-selected="true"] { background: var(--panel2); color: var(--text); border-color: var(--purple); }
+.tuner .row[hidden] { display: none; }
+.tune-box { min-width: 0; }
+@media (min-width: 900px) {
+  .tune-box { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .tune-tabs { flex-direction: column; flex-wrap: nowrap; margin: 0; position: sticky; top: calc(var(--nav) + 12px); }
+  .tune-tabs button { display: flex; justify-content: space-between; align-items: center; border-radius: 10px; padding: 9px 14px; text-align: left; }
+  .tune-box .tuner .head:not(.stuck) { grid-template-columns: minmax(0, 1fr); }
+  .tune-box .tuner .resets { justify-content: flex-start; }
+}
+.tuner .row { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+.tuner .head { position: sticky; top: var(--nav); z-index: 4; background: var(--panel); margin: 0 -20px; padding: 16px 20px 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 24px; align-items: center; border-radius: 14px 14px 0 0; }
+.tuner .head.stuck { padding: 8px 20px; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); grid-template-columns: auto minmax(0, 1fr); }
+.tuner .head.stuck p { display: none; }
+.tuner .head.stuck .ctl { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.tuner .sentinel { height: 1px; margin-bottom: -1px; }
+.tuner .row h3 { margin: 0; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 12px; }
+.tuner .row h3 output { color: var(--green); font-variant-numeric: tabular-nums; }
+.tuner .row p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.tuner .row .tag { color: var(--warn); }
+.tuner input[type=range] { width: 100%; accent-color: #8c5fd6; }
+.tuner .ctl { display: grid; gap: 8px; }
+.tuner .resets { display: flex; gap: 8px; justify-content: flex-end; }
+.tuner .resets button { font: inherit; font-size: 0.85rem; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 8px; padding: 3px 14px; cursor: pointer; }
+.tuner .resets button[aria-pressed="true"] { border-color: var(--purple); color: var(--purple); }
+.tuner .sample { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.tuner .sample .view { max-width: 100%; overflow-x: auto; border-radius: 8px; }
+.tuner .sample figure { margin: 0; display: grid; gap: 4px; max-width: 100%; }
+.tuner .sample figcaption { font-size: 0.8rem; color: var(--muted); }
+.tuner .sample canvas { display: block; max-width: none; background: #0c0c10; }
+.scale { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+.scale select { font: inherit; color: var(--text); background: #0c0c10; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+.scale strong { color: var(--green); }
+.tuner .sample small { color: var(--muted); font-size: 0.8rem; }
+.result { position: sticky; bottom: 0; z-index: 5; margin-top: 16px; background: rgba(24, 26, 31, 0.96); border: 1px solid var(--purple); border-radius: 14px; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.result code { flex: 1 1 280px; min-width: 0; font-size: 0.95rem; padding: 6px 10px; user-select: all; }
+.presets { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+.presets input { font: inherit; flex: 1 1 240px; min-width: 0; background: #0c0c10; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
+
 .faq dt { font-weight: bold; margin-top: 18px; }
 .faq dd { margin: 4px 0 0; color: var(--muted); }
 
@@ -151,6 +194,9 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   h2 { font-size: 1.55rem; }
   section { padding: 48px 0; }
   .tabs { margin-top: 32px; }
+  .tuner .row { padding: 0 16px 14px; }
+  .tuner .head { margin: 0 -16px; padding: 14px 16px 10px; grid-template-columns: minmax(0, 1fr); }
+  .tuner .head.stuck { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .tabs button { padding: 6px 14px; font-size: 0.9rem; }
   .stage { padding: 8px; border-radius: 12px; }
   .card { padding: 16px; }
@@ -170,6 +216,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
     <div class="links">
       <a href="#features">功能</a>
       <a href="#fonts">字體</a>
+      <a href="#custom">自訂大小</a>
       <a href="#download">安裝</a>
       <a href="#faq">常見問題</a>
     </div>
@@ -198,6 +245,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
       <button type="button" role="tab" aria-selected="false" data-shot="a2-passive.png">天賦說明</button>
       <button type="button" role="tab" aria-selected="false" data-shot="a3-fonts.png">字體組合</button>
       <button type="button" role="tab" aria-selected="false" data-shot="b1-install.gif">安裝示範</button>
+      <button type="button" role="tab" aria-selected="false" data-shot="b3-custom.gif">自訂大小示範</button>
     </div>
     <div class="stage"><img id="shot" src="media/a1-options.png" alt="選項畫面" width="820" height="609"></div>
     <div class="warning">
@@ -219,7 +267,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
     <div class="grid">
       <div class="card wide">
         <h3><i>大</i>放大小字</h3>
-        <p>天賦說明、數值比較、關鍵字說明等小字明顯放大，原本就夠大的標題只略為放大。大小有「均衡」和「最大」兩種，會依遊戲解析度自動調整（主要在 1920x1080 測試）。</p>
+        <p>天賦說明、數值比較、關鍵字說明等小字明顯放大，原本就夠大的標題只略為放大。大小可以選「均衡」，或在下方的<a href="#custom">自訂文字大小</a>逐項調整。</p>
         <img src="media/a2-passive.png" alt="安裝後的天賦說明、數值比較與關鍵字說明" width="660" height="575" loading="lazy">
       </div>
       <div class="card">
@@ -276,6 +324,31 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   </div>
 </section>
 
+<section id="custom">
+  <div class="wrap">
+    <h2>自訂文字大小。<em>拉到你看得舒服，再複製設定。</em></h2>
+    <p class="lead">遊戲裡很多文字綁在同一個字級設定上，所以每一條拉桿會一起調整列出的幾個畫面。調好後按「複製設定」，在工具的大小步驟選「2. 自訂」並貼上。</p>
+    <div class="presets">
+      <button type="button" class="btn ghost" data-preset="original">原版大小</button>
+      <button type="button" class="btn ghost" data-preset="balanced">均衡</button>
+      <input id="paste" type="text" placeholder="或貼上之前的設定字串（PVF1:...）" aria-label="貼上之前的設定字串" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="scale">
+      <label>遊戲解析度 <select id="res"></select></label>
+      <span id="dpr"></span>
+    </div>
+    <div class="tune-box">
+      <div id="tune-tabs" class="tune-tabs" role="tablist" aria-label="要調整的文字"></div>
+      <div id="tuner" class="tuner"></div>
+    </div>
+    <div class="result">
+      <code id="code"></code>
+      <button type="button" class="btn primary" id="copy">複製設定</button>
+    </div>
+    <p class="small" style="margin-top:16px">每個預覽都是用 1920x1080 原版遊戲截圖模擬：先把畫面上的文字擦掉，再用和遊戲相同的思源黑體依倍數重新排上，行距與位移依實測規則推算，已和實際遊戲截圖逐項比對，誤差約一成。預覽會依上方的遊戲解析度與瀏覽器、Windows 的縮放比例換算成螢幕實際像素 1:1；面板比畫面寬時可以左右捲動。「說明文字」也會影響其他面板的行距，所以調整它時其他預覽會跟著變動。地上掉落物、NPC 名稱與選角畫面的角色名稱維持原版大小；技能清單的名稱無法準確預測，不列入。</p>
+  </div>
+</section>
+
 <section id="download">
   <div class="wrap">
     <h2>下載與安裝。<em>解壓縮、執行、選擇就完成。</em></h2>
@@ -288,7 +361,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
           <li><span>下載 <code>poe2-zhtw-vision-friendly-tool-x.x.x.zip</code>，<strong>整個解壓縮</strong>。</span></li>
           <li><span>完全關閉遊戲，雙擊 <code>PoE2VisionFriendly.bat</code>。</span></li>
           <li><span>看完免責聲明，同意才輸入 <code>Y</code>。</span></li>
-          <li><span>選「1. 安裝字型」，依序選中文字體、英數字體、大小，確認後安裝。</span></li>
+          <li><span>選「1. 安裝字型」，依序選中文字體、英數字體、大小（「均衡」，或「自訂」後貼上<a href="#custom">網站產生的設定</a>），確認後安裝。</span></li>
           <li><span>照平常的方式開啟遊戲。</span></li>
         </ol>
         <p class="small" style="margin-top:18px">第一次使用會詢問是否下載解壓縮元件（約 5 MB）。程式沒有購買數位簽章，Windows 可能跳出 SmartScreen 警告。</p>
@@ -313,6 +386,10 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
       <dd>不會，只修改遊戲檔案。</dd>
       <dt>地上掉落物品的字為什麼沒有變大？</dt>
       <dd>掉落物在地上的文字大小由遊戲內的物品過濾器管理，本工具只更換字體，大小維持遊戲原本的設定。想調整大小，請修改物品過濾器。</dd>
+      <dt>覺得字還是太小，或太大？</dt>
+      <dd>到<a href="#custom">自訂文字大小</a>調整，複製設定後重新執行「1. 安裝字型」，在大小步驟選「2. 自訂」貼上即可。</dd>
+      <dt>可以用自己的字體嗎？</dt>
+      <dd>目前不支援，也沒有加入的計畫。遊戲只讀遊戲檔裡的字型，每套字型都要裁減、校正大小並實際進遊戲測試，工程很大。詳細說明見 1.0.3 的更新說明。</dd>
       <dt>為什麼有些字沒有變大，或擠出框外？</dt>
       <dd>工具不改視窗和框的大小。部分文字的大小寫死在遊戲程式裡，只能放大到不影響排版的程度；少數固定寬度的框，字放大後可能會擠出一點。</dd>
       <dt>遊戲更新後字型不見了？</dt>
@@ -357,6 +434,8 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   Path of Exile 是 Grinding Gear Games 的商標。本工具與 Grinding Gear Games 及各地區代理商無關。
 </footer>
 
+<script src="media/tune/tune-data.js?v=111"></script>
+<script src="tune.js?v=111"></script>
 <script>
 const zh = ["香菜體", "思源黑體", "粉圓"], en = ["原本", "香菜體", "思源黑體", "粉圓", "Cinzel", "Almendra SC"];
 const pick = { zh: 0, en: 0 };
@@ -381,6 +460,138 @@ document.querySelectorAll("[data-shot]").forEach(b => b.addEventListener("click"
   img.removeAttribute("width"); img.removeAttribute("height");
   document.querySelectorAll("[data-shot]").forEach(x => x.setAttribute("aria-selected", x === b));
 }));
+
+const parts = [
+  ["說明文字", "天賦與關鍵字說明框、選項的右側說明、技能寶石說明框的內文（再乘上「物品說明」）、寶石切割的提示、讀取畫面的地區名稱、選角的「開始遊戲」", [["關鍵字說明", 12.35], ["讀取畫面地區名稱", 27.5]], 130, "這些文字的行距由遊戲固定，調得越大行距越擠；遊戲沒有提供單獨調整它們的設定"],
+  ["選項與清單", "選項面板的項目名稱、寶石切割清單、天賦比較框", [["選項面板", 14], ["寶石切割清單", 12], ["天賦比較框", 10]], 135, "天賦比較框會自動縮到框內"],
+  ["一般文字", "生命與魔力數字、小地圖的地名、天賦說明的標題與內文、天賦樹的搜尋框、選角畫面的篩選選單（遊戲裡是同一個字級，無法分開）", [["生命 90/90", 19.5], ["小地圖地名", 10], ["天賦說明", 14]], 140],
+  ["角色數值與技能資訊", "角色面板的數值列表、技能的詳細資訊面板、選項面板的下拉選單文字（遊戲裡是同一個字級設定）", [["角色數值", 16.25], ["技能詳細資訊", 15.5]], 120],
+  ["物品說明", "物品與技能寶石的說明框（內文與標題一起）", [["胸甲", 18], ["物品標題", 19.9]], 100],
+  ["讀取畫面提示", "讀取畫面下方的提示文字", [["讀取畫面提示", 25.7]], 100],
+  ["面板標題", "各個面板最上方的標題", [["面板標題", 20.5]], 120],
+  ["角色面板上方", "角色面板上方的力量、敏捷、智慧等", [["力量", 11.5]], 150],
+  ["任務清單", "畫面右側的任務追蹤", [["任務標題", 13.25], ["任務內容", 12.9]], 140],
+  ["按鈕", "選項面板、暫停選單與選角畫面的按鈕", [["按鈕", 19]], 110, "字太長時會自動縮到框內"]
+];
+const MIN = 100, MAX = 250, PREFIX = "PVF1:", KEYS = "ABHDPGJKLI", VIEWS = [["A", "A2", "Q", "B3@A", "A3", "A4"], ["B", "B2", "B3"], ["H", "S", "H2", "H4", "H3"], ["D", "E", "B@D"], ["P", "Q"], ["G"], ["J"], ["K"], ["L"], ["I", "I2", "I3"]];
+const VIEW_NAMES = { A: "關鍵字說明", H2: "天賦說明（標題與內文）", A2: "選項的右側說明（標題維持原版）", "B3@A": "寶石切割的提示（上方黑底那行）", "B@D": "選項面板（下拉選單與數值的文字）", Q: "技能寶石說明（內文是「說明文字」×「物品說明」）", A3: "讀取畫面的地區名稱", A4: "選角畫面「開始遊戲」", B: "選項面板", B2: "天賦比較框（遊戲會自動縮放到框內，預覽僅供參考）", B3: "寶石切割清單", H: "生命與護盾數字", H3: "選角畫面的角色篩選選單", H4: "天賦樹的搜尋框", S: "小地圖（地名；地圖縮放與標籤位置依遊戲當下狀態而不同）", D: "角色數值", E: "技能詳細資訊", P: "物品說明", G: "讀取畫面提示", J: "面板標題", K: "角色面板上方", L: "任務清單", I: "選項面板按鈕", I2: "暫停選單", I3: "選角畫面按鈕" };
+const values = parts.map(p => p[3]);
+const tuner = document.getElementById("tuner");
+function roles() {
+  const v = Object.fromEntries([...KEYS].map((k, i) => [k, values[i] / 100]));
+  const out = { A: { f: v.A, v: 1 }, B: { f: v.B, v: 1 }, N: { f: 1, v: 1 / v.A }, P: { f: v.P, v: 1 }, PT: { f: v.P, v: 1 }, AP: { f: v.A * v.P, v: v.P } };
+  for (const k of "HDGJKLI") out[k] = { f: v[k], v: v[k] / v.A };
+  return out;
+}
+let active = 0;
+const tabs = document.getElementById("tune-tabs");
+function select(i) {
+  active = i;
+  tabs.querySelectorAll("button").forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  tuner.querySelectorAll(".row").forEach((row, j) => row.hidden = j !== i);
+}
+tabs.addEventListener("keydown", e => {
+  const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+  if (!d) return;
+  e.preventDefault(); select((active + d + parts.length) % parts.length); tabs.querySelectorAll("button")[active].focus();
+});
+parts.forEach(([name, affects, , balanced, tag], i) => {
+  const tab = document.createElement("button");
+  tab.type = "button"; tab.setAttribute("role", "tab"); tab.id = "tune-tab-" + i; tab.setAttribute("aria-controls", "tune-panel-" + i);
+  tab.innerHTML = "<span></span><b></b>"; tab.querySelector("span").textContent = name;
+  tab.addEventListener("click", () => select(i));
+  tabs.append(tab);
+  const row = document.createElement("div");
+  row.className = "row"; row.id = "tune-panel-" + i; row.setAttribute("role", "tabpanel"); row.setAttribute("aria-labelledby", tab.id);
+  row.innerHTML = `<div class="sentinel"></div><div class="head"><div><h3><span></span><output></output></h3><p></p></div><div class="ctl"><input type="range" min="${MIN}" max="${MAX}" step="5"><div class="resets"><button type="button" data-v="100">原版</button><button type="button" data-v="${balanced}">均衡</button></div></div></div><div class="sample">${VIEWS[i].map(k => `<figure><figcaption>${VIEW_NAMES[k]}</figcaption><div class="view"><canvas width="1" height="1"></canvas></div></figure>`).join("")}<small></small></div>`;
+  row.querySelectorAll("canvas").forEach(c => c.setAttribute("aria-label", name + "的模擬畫面"));
+  row.querySelector("h3 span").textContent = name;
+  row.querySelector("p").textContent = affects;
+  if (tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "（" + tag + "）"; row.querySelector("p").append(t); }
+  const range = row.querySelector("input");
+  range.setAttribute("aria-label", name);
+  range.addEventListener("input", () => { values[i] = +range.value; render(); });
+  row.querySelectorAll(".resets button").forEach(b => {
+    b.setAttribute("aria-label", `${name}：${b.textContent}`);
+    b.addEventListener("click", () => { values[i] = +b.dataset.v; render(); });
+  });
+  tuner.append(row);
+
+});
+const RES = [720, 900, 1080, 1200, 1440, 1600, 2160];
+const resSelect = document.getElementById("res");
+function screenHeight() { return Math.round(screen.height * (window.devicePixelRatio || 1)); }
+function autoRes() { const h = screenHeight(); return RES.reduce((a, b) => Math.abs(b - h) < Math.abs(a - h) ? b : a); }
+resSelect.innerHTML = `<option value="0">自動（依螢幕：${autoRes()}p）</option>` + RES.map(h => `<option value="${h}">${h}p</option>`).join("");
+function gameScale() { return (+resSelect.value || autoRes()) / 1080; }
+function showScale() {
+  const dpr = window.devicePixelRatio || 1;
+  resSelect.options[0].text = `自動（依螢幕：${autoRes()}p）`;
+  document.getElementById("dpr").innerHTML = `瀏覽器與 Windows 縮放：<strong>${Math.round(dpr * 100)}%</strong>，預覽已換算成螢幕實際像素 1:1，大小和全螢幕遊戲裡相同`;
+}
+resSelect.addEventListener("change", () => render());
+let watched = null;
+function watchDpr() {
+  if (watched) watched.removeEventListener("change", onDpr);
+  watched = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+  watched.addEventListener("change", onDpr);
+}
+function onDpr() { watchDpr(); render(); }
+watchDpr();
+let observers = [];
+function watchHeads() {
+  observers.forEach(o => o.disconnect());
+  const nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav")) || 68;
+  observers = [...tuner.querySelectorAll(".row")].map(row => {
+    const head = row.querySelector(".head");
+    const o = new IntersectionObserver(([e]) => head.classList.toggle("stuck", !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2), { rootMargin: `-${nav + 1}px 0px 0px 0px` });
+    o.observe(row.querySelector(".sentinel"));
+    return o;
+  });
+}
+matchMedia("(max-width: 600px)").addEventListener("change", watchHeads);
+let pending = false;
+function render() {
+  tuner.querySelectorAll(".row").forEach((row, i) => {
+    row.querySelector("input").value = values[i];
+    row.querySelector("output").textContent = values[i] + "%";
+    tabs.querySelectorAll("button b")[i].textContent = values[i] + "%";
+    row.querySelector(".sample small").textContent = parts[i][2].map(([text, px]) => `${text} 約 ${(px * gameScale() * values[i] / 100).toFixed(0)} px（原版 ${(px * gameScale()).toFixed(0)}）`).join("・");
+    row.querySelectorAll(".resets button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === values[i]));
+  });
+  document.getElementById("code").textContent = PREFIX + values.join(",");
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(async () => {
+    pending = false;
+    const r = roles();
+    const rows = tuner.querySelectorAll(".row");
+    const dpr = window.devicePixelRatio || 1;
+    for (let i = 0; i < VIEWS.length; i++) {
+      const canvases = rows[i].querySelectorAll("canvas");
+      for (let j = 0; j < VIEWS[i].length; j++) await PVFTune.draw(canvases[j], VIEWS[i][j].split("@")[0], r, gameScale(), 1 / dpr).catch(() => {});
+    }
+    showScale();
+  });
+}
+function load(list) { list.forEach((v, i) => values[i] = Math.min(MAX, Math.max(MIN, Math.round(v / 5) * 5))); render(); }
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => load(parts.map(p => b.dataset.preset === "original" ? 100 : p[3]))));
+document.getElementById("paste").addEventListener("input", e => {
+  const text = e.target.value.trim().replace("：", ":").replace(/，/g, ",").replace(/\s/g, "");
+  if (!text.toUpperCase().startsWith(PREFIX)) return;
+  const list = text.slice(PREFIX.length).split(",").map(Number);
+  if (list.length === parts.length && list.every(v => Number.isInteger(v) && v >= MIN && v <= MAX)) { load(list); e.target.value = ""; }
+});
+document.getElementById("copy").addEventListener("click", async e => {
+  const text = document.getElementById("code").textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const range = document.createRange(); range.selectNodeContents(document.getElementById("code")); getSelection().removeAllRanges(); getSelection().addRange(range); document.execCommand("copy"); }
+  e.target.textContent = "已複製";
+  setTimeout(() => e.target.textContent = "複製設定", 1500);
+});
+select(0);
+watchHeads();
+render();
 
 function openAbout(target, event) {
   document.getElementById("about").open = true;
