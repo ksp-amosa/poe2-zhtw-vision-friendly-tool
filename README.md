@@ -24,7 +24,7 @@
 
 ## 安裝
 
-1. 到 [網站的下載區](https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/#download) 下載 `poe2-zhtw-vision-friendly-tool-x.x.x.zip`，**整個解壓縮**。
+1. 到 [網站](https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/) 看完說明後下載 `poe2-zhtw-vision-friendly-tool-x.x.x.zip`，**整個解壓縮**。
 2. 完全關閉遊戲，雙擊 `PoE2VisionFriendly.bat`。
 3. 閱讀並同意免責聲明。
 4. 選「1. 安裝字型」，依序選擇中文字體、英文字體、大小，確認後安裝。
