@@ -7,7 +7,7 @@
 <title>PoE2 繁中視力友善工具</title>
 <link rel="icon" type="image/png" href="media/icon_64.png">
 <meta property="og:image" content="https://ksp-amosa.github.io/poe2-zhtw-vision-friendly-tool/media/banner_1200x300.png">
-<meta name="description" content="更換 Path of Exile 2 繁體中文介面的字型，放大原本太小的文字。免費、開放原始碼。">
+<meta name="description" content="更換 Path of Exile 2 繁體中文介面的字型，放大原本太小的文字。支援 Steam、Epic 與獨立版，也可以用自己的字型檔。免費、開放原始碼。">
 <style>
 :root {
   --bg: #111316;
@@ -53,7 +53,7 @@ nav .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
 .brand span { overflow: hidden; text-overflow: ellipsis; }
 .brand img { flex: none; width: 36px; height: 36px; }
 .links { display: flex; gap: 22px; margin-left: auto; }
-.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
 .links a:hover { color: var(--green); }
 .actions { display: flex; flex: none; gap: 10px; }
 
@@ -97,7 +97,7 @@ h2 em { font-style: normal; color: var(--muted); display: block; }
 
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-.card.wide { grid-column: span 2; }
+.card.wide { grid-column: span 2; grid-row: span 3; }
 .card.full { grid-column: 1 / -1; }
 .card h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 1.15rem; }
 .card h3 i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: rgba(143, 220, 171, 0.08); border: 1px solid #2f5a48; color: var(--green); font-size: 0.9rem; }
@@ -160,6 +160,15 @@ h2 em { font-style: normal; color: var(--muted); display: block; }
 .presets { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
 .presets input { font: inherit; flex: 1 1 240px; min-width: 0; background: #0c0c10; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
 
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 18px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; color: var(--green); background: var(--panel2); white-space: nowrap; }
+tbody th { white-space: nowrap; }
+td { color: var(--muted); }
+h3.sub { font-size: 1.25rem; margin: 40px 0 14px; }
+h3.sub.first { margin-top: 0; }
+
 .faq dt { font-weight: bold; margin-top: 18px; }
 .faq dd { margin: 4px 0 0; color: var(--muted); }
 
@@ -173,12 +182,14 @@ details.about[open] { padding-bottom: 24px; }
 code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; }
 footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20px max(44px, env(safe-area-inset-bottom)); font-size: 0.85rem; color: var(--muted); }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .links { display: none; }
   .actions { margin-left: auto; }
+}
+@media (max-width: 860px) {
   .hero .intro, .download { grid-template-columns: minmax(0, 1fr); }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .card.wide { grid-column: auto; }
+  .card.wide { grid-column: auto; grid-row: auto; }
   h1 { font-size: 2.3rem; }
 }
 @media (max-width: 600px) {
@@ -202,6 +213,8 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   .card { padding: 16px; }
   .warning { padding: 14px 16px; }
   .picker button { padding: 6px 12px; }
+  th, td { padding: 10px 12px; }
+  td { min-width: 9.5em; }
   details.about { padding: 0 16px; }
 }
 @media (max-width: 480px) {
@@ -216,6 +229,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
     <div class="links">
       <a href="#features">功能</a>
       <a href="#fonts">字體</a>
+      <a href="#own">自選字型</a>
       <a href="#custom">自訂大小</a>
       <a href="#download">安裝</a>
       <a href="#faq">常見問題</a>
@@ -231,12 +245,12 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   <div class="wrap intro">
     <h1>看得清楚的<em>繁中介面。</em></h1>
     <div>
-      <p>更換 Path of Exile 2 繁體中文介面的字型，把天賦說明、數值比較這些原本太小的字放大。免費、開放原始碼，隨時可以還原。</p>
+      <p>更換 Path of Exile 2 繁體中文介面的字型，把天賦說明、數值比較這些原本太小的字放大。內建三種中文字體，也可以用自己的字型檔。免費、開放原始碼，隨時可以還原。</p>
       <div class="buttons">
         <a class="btn primary" href="#download">下載</a>
         <a class="btn ghost" href="#about" data-about>關於作者</a>
       </div>
-      <p class="note">Windows 10／11・只支援官網下載的獨立版</p>
+      <p class="note">Windows 10／11・支援 Steam、Epic 與官網獨立版</p>
     </div>
   </div>
   <div class="wrap">
@@ -251,8 +265,8 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
     <div class="warning">
       <strong>使用前請注意</strong>
       <ul>
-        <li>這是非官方工具，會修改遊戲檔案 <code>Content.ggpk</code>。GGG 的服務條款禁止修改遊戲檔案，<strong>使用後帳號可能被警告或封鎖</strong>，重要的帳號請不要使用。</li>
-        <li>為了不讓遊戲啟動時把字型還原，工具會保留資料夾原本的檢查碼，遊戲因此不會發現檔案被改過。這不代表不會被偵測。</li>
+        <li>這是非官方工具，會修改遊戲檔案（獨立版的 <code>Content.ggpk</code>，或 Steam、Epic 版的 <code>Bundles2</code> 資料夾）。GGG 的服務條款禁止修改遊戲檔案，<strong>使用後帳號可能被警告或封鎖</strong>，重要的帳號請不要使用。</li>
+        <li>獨立版啟動時會比對檔案。為了不讓字型被還原，工具會保留資料夾原本的檢查碼，遊戲因此不會發現檔案被改過。這不代表不會被偵測。</li>
         <li>只更換字型與文字大小，不讀寫遊戲記憶體、不注入程式。</li>
         <li>這是個人自用的工具，免費分享，不保證提供疑難排解或後續更新。</li>
       </ul>
@@ -271,6 +285,18 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
         <img src="media/a2-passive.png" alt="安裝後的天賦說明、數值比較與關鍵字說明" width="660" height="575" loading="lazy">
       </div>
       <div class="card">
+        <h3><i>版</i>三種版本都支援</h3>
+        <p>Steam、Epic 與官網獨立版。工具會自動找到遊戲並切換安裝方式，裝了不只一個版本時由你選擇。</p>
+      </div>
+      <div class="card">
+        <h3><i>自</i>用自己的字型檔</h3>
+        <p>選一個 .ttf、.ttc 或 .otf，工具會先檢查條件與授權標示，再自動裁字、校正大小。<a href="#own">看條件</a></p>
+      </div>
+      <div class="card">
+        <h3><i>驗</i>先模擬，再寫入</h3>
+        <p>安裝前先在記憶體裡模擬並逐項驗證，畫面會顯示進度；任何一項不對就停下來。不讀寫遊戲記憶體，也不注入程式。</p>
+      </div>
+      <div class="card">
         <h3><i>地</i>掉落物維持原本大小</h3>
         <p>地上掉落物品的名稱會換成你選的字體，大小則交給遊戲內的物品過濾器控制。</p>
       </div>
@@ -282,10 +308,6 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
         <h3><i>新</i>工具內更新</h3>
         <p>開啟時自動檢查新版本，同意後才下載，確認是作者的簽章才安裝。</p>
       </div>
-      <div class="card">
-        <h3><i>安</i>不碰遊戲記憶體</h3>
-        <p>只修改遊戲檔案裡的字型與字級設定，不讀寫記憶體、不注入程式。</p>
-      </div>
     </div>
   </div>
 </section>
@@ -293,7 +315,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
 <section id="fonts">
   <div class="wrap">
     <h2>中文、英數字體自由混搭。<em>點選看看組合效果。</em></h2>
-    <p class="lead">中文有三種字體；英文、數字與半形符號可以另外選字體。同一種英數選擇，搭配哪個中文字體看起來都一樣；全形中文標點維持中文字體。</p>
+    <p class="lead">中文內建三種字體，也可以用<a href="#own">自己的字型檔</a>；英文、數字與半形符號可以另外選字體。同一種英數選擇，搭配哪個中文字體看起來都一樣；全形中文標點維持中文字體。</p>
     <div class="card picker">
       <div class="group" role="radiogroup" aria-label="中文字體">
         <span>中文</span>
@@ -320,6 +342,47 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
       <div class="card"><h3><i>C</i>Cinzel</h3><p>英數用，羅馬碑刻風，類似 Diablo。</p></div>
       <div class="card"><h3><i>A</i>Almendra SC</h3><p>英數用，書法奇幻風。</p></div>
       <div class="card"><h3><i>混</i>中文字體的英數</h3><p>英數也可以改用另一種中文字體的英文與數字。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="own">
+  <div class="wrap">
+    <h2>用自己的字型。<em>先檢查，合格才裁字安裝。</em></h2>
+    <p class="lead">在工具的「選擇中文字體」選「4. 使用自己的字型檔」，把字型檔拖進視窗就可以。大小會自動校正到接近遊戲原本的字型，不用自己調。</p>
+    <div class="download">
+      <div class="card">
+        <ol class="steps">
+          <li><span>看完條件與使用聲明，同意才繼續。</span></li>
+          <li><span>拖入字型檔，工具逐項檢查下表的條件。</span></li>
+          <li><span>顯示字型檔裡的權利人與授權內容，由你確認擁有合法授權。</span></li>
+          <li><span>自動裁掉用不到的字、縮放並置中，再重新讀出成品驗證。</span></li>
+          <li><span>接著選英數字體與大小，安裝流程和內建字體相同。</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3><i>權</i>授權要自己確認</h3>
+        <p>裁字與轉檔屬於修改字型。買得到、下載得到或電腦裡已經有，都不等於允許修改。工具只檢查字型檔裡的標示，檢查通過不代表授權合法。</p>
+        <p style="margin-top:12px">Windows 內附的字型（例如微軟正黑體、標楷體）不能用，微軟不允許修改或轉檔。</p>
+        <p style="margin-top:12px">不知道用什麼的話，可以找採用 SIL OFL 授權的繁體中文字型。實際裝進遊戲看過的有饅頭黑體和源流明體。</p>
+        <p style="margin-top:12px">字型只在你的電腦上處理，不會上傳。</p>
+      </div>
+    </div>
+    <h3 class="sub">可以使用的條件（全部符合才會處理）</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>條件</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><th>檔案格式</th><td>.ttf、.ttc 或 .otf，200 MB 以內。可變字型可以；.woff、.fon 不行。</td></tr>
+          <tr><th>檔案完整</th><td>字型必要的資料都在，沒有損壞或被截斷。</td></tr>
+          <tr><th>授權標示</th><td>沒有標示禁止嵌入、禁止裁字或只准用點陣，而且不是 Windows 內附字型。</td></tr>
+          <tr><th>可以載入</th><td>Windows 能正常載入這個字型。</td></tr>
+          <tr><th>繁體中文</th><td>常用繁體字要有 90% 以上。缺的字會用遊戲原本的字型顯示。</td></tr>
+          <tr><th>英數符號</th><td>半形的英文、數字、符號與空白共 95 個，全部都要有。</td></tr>
+          <tr><th>文字大小</th><td>中文與英數的大小在正常範圍內，才能自動校正。太寬的字會少放大一些，避免左右重疊。</td></tr>
+          <tr><th>檔案容量</th><td>裁字後不超過 10.4 MB。放不下時會先改成只留常用字，再檢查一次。</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -361,7 +424,7 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
           <li><span>下載 <code>poe2-zhtw-vision-friendly-tool-x.x.x.zip</code>，<strong>整個解壓縮</strong>。</span></li>
           <li><span>完全關閉遊戲，雙擊 <code>PoE2VisionFriendly.bat</code>。</span></li>
           <li><span>看完免責聲明，同意才輸入 <code>Y</code>。</span></li>
-          <li><span>選「1. 安裝字型」，依序選中文字體、英數字體、大小（「均衡」，或「自訂」後貼上<a href="#custom">網站產生的設定</a>），確認後安裝。</span></li>
+          <li><span>選「1. 安裝字型」，選擇要安裝的遊戲版本，再依序選中文字體、英數字體、大小（「均衡」，或「自訂」後貼上<a href="#custom">網站產生的設定</a>），確認後安裝。</span></li>
           <li><span>照平常的方式開啟遊戲。</span></li>
         </ol>
         <p class="small" style="margin-top:18px">第一次使用會詢問是否下載解壓縮元件（約 5 MB）。程式沒有購買數位簽章，Windows 可能跳出 SmartScreen 警告。</p>
@@ -374,14 +437,31 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
   </div>
 </section>
 
+<section id="versions">
+  <div class="wrap">
+    <h2>支援的遊戲版本。<em>工具會自己判斷，不用設定。</em></h2>
+    <p class="lead">不同版本存放檔案的方式不同，工具會依找到的版本切換安裝方式。遊戲語言都要是繁體中文。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>版本</th><th>修改的檔案</th><th>遊戲打不開時的修復方式</th><th>測試狀況</th></tr></thead>
+        <tbody>
+          <tr><th>官網獨立版</th><td><code>Content.ggpk</code></td><td>執行遊戲資料夾裡的 <code>PackCheck.exe</code></td><td>已進遊戲測試</td></tr>
+          <tr><th>Steam</th><td><code>Bundles2</code> 裡的 5 個檔案</td><td>Steam 的「驗證遊戲檔案的完整性」</td><td>台港澳版已進遊戲測試；國際版尚未實機測試</td></tr>
+          <tr><th>Epic</th><td><code>Bundles2</code> 裡的 5 個檔案</td><td>Epic Games Launcher 的「驗證檔案」</td><td>依 Steam 版的方式處理，尚未實機測試</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <h2>常見問題</h2>
     <dl class="faq">
       <dt>找不到遊戲？</dt>
-      <dd>工具會自動尋找常見的安裝位置。找不到時，把遊戲資料夾拖進視窗就可以。</dd>
+      <dd>工具會讀取 Steam、Epic 與官網安裝程式留下的安裝紀錄，並檢查各磁碟的常見位置。還是找不到時，選「自訂路徑」，把遊戲資料夾拖進視窗就可以。</dd>
       <dt>支援 Steam 或 Epic 版嗎？</dt>
-      <dd>不支援，檔案格式不同。</dd>
+      <dd>支援，1.1.0 開始可以用。電腦裡裝了不只一個版本時，可以在工具裡選擇要改哪一個，備份會分開保存。各版本的測試狀況見<a href="#versions">支援的遊戲版本</a>。</dd>
       <dt>會改到 Windows 或其他程式的字型嗎？</dt>
       <dd>不會，只修改遊戲檔案。</dd>
       <dt>地上掉落物品的字為什麼沒有變大？</dt>
@@ -389,13 +469,17 @@ footer { border-top: 1px solid var(--line); text-align: center; padding: 28px 20
       <dt>覺得字還是太小，或太大？</dt>
       <dd>到<a href="#custom">自訂文字大小</a>調整，複製設定後重新執行「1. 安裝字型」，在大小步驟選「2. 自訂」貼上即可。</dd>
       <dt>可以用自己的字體嗎？</dt>
-      <dd>目前不支援，也沒有加入的計畫。遊戲只讀遊戲檔裡的字型，每套字型都要裁減、校正大小並實際進遊戲測試，工程很大。詳細說明見 1.0.3 的更新說明。</dd>
+      <dd>可以，1.1.0 開始支援。字型要符合<a href="#own">條件</a>，而且你必須擁有允許修改的授權。</dd>
+      <dt>為什麼微軟正黑體、標楷體不能用？</dt>
+      <dd>這些是 Windows 內附的字型，微軟的授權不允許修改或轉檔，所以工具會擋下。請改用授權允許修改的字型。</dd>
+      <dt>安裝時進度停在某個數字不動？</dt>
+      <dd>前面有符號在轉、秒數在增加，就表示還在處理。模擬與驗證要反覆讀取遊戲的索引，請等它跑完，不要直接關掉視窗。</dd>
       <dt>為什麼有些字沒有變大，或擠出框外？</dt>
       <dd>工具不改視窗和框的大小。部分文字的大小寫死在遊戲程式裡，只能放大到不影響排版的程度；少數固定寬度的框，字放大後可能會擠出一點。</dd>
       <dt>遊戲更新後字型不見了？</dt>
-      <dd>再執行一次安裝就好。</dd>
+      <dd>再執行一次安裝就好。Steam 與 Epic 版執行「驗證檔案」後也會變回原本的字型，一樣重新安裝即可。</dd>
       <dt>遊戲無法開啟怎麼辦？</dt>
-      <dd>先用工具還原；備份遺失時，執行遊戲資料夾裡的 <code>PackCheck.exe</code> 修復。</dd>
+      <dd>先用工具還原；備份遺失時，依<a href="#versions">你的遊戲版本</a>用對應的方式修復。</dd>
     </dl>
   </div>
 </section>
